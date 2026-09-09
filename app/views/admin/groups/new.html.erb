@@ -1,0 +1,28 @@
+<h1><%= @group.new_record? ? "새 조" : "조 수정" %></h1>
+
+<%= form_with model: [:admin, @group], local: true do |f| %>
+  <% if @group.errors.any? %>
+    <div class="error-explanation">
+      <ul>
+        <% @group.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :name, "조 이름" %>
+    <%= f.text_field :name, required: true %>
+  </div>
+
+  <div class="field">
+    <%= f.label :description, "설명" %>
+    <%= f.text_area :description, rows: 3 %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "저장", class: "btn btn-primary" %>
+    <%= link_to "취소", admin_groups_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>

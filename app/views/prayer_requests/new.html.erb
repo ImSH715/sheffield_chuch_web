@@ -1,0 +1,35 @@
+<h1>새 기도제목 작성</h1>
+
+<%= form_with model: [@group, @prayer_request], local: true do |f| %>
+  <% if @prayer_request.errors.any? %>
+    <div class="error-explanation">
+      <ul>
+        <% @prayer_request.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :title, "제목" %>
+    <%= f.text_field :title, required: true %>
+  </div>
+
+  <div class="field">
+    <%= f.label :body, "내용" %>
+    <%= f.text_area :body, rows: 5 %>
+  </div>
+
+  <% if current_user.manager? || current_user.admin? %>
+    <div class="field">
+      <%= f.label :written_for_id, "대상자 (조장이 대신 작성할 경우 선택)" %>
+      <%= f.collection_select :written_for_id, @group.users, :id, :email, include_blank: "본인" %>
+    </div>
+  <% end %>
+
+  <div class="actions">
+    <%= f.submit "등록", class: "btn btn-primary" %>
+    <%= link_to "취소", group_prayer_requests_path(@group), class: "btn btn-secondary" %>
+  </div>
+<% end %>

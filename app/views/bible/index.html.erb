@@ -1,47 +1,52 @@
-<section class="hero-card">
-  <div class="eyebrow">Bible Reader</div>
-  <h1>Read the Bible in your chosen version.</h1>
-  <p>
-    Choose your Bible version, continue your reading plan, and track your
-    reading progress automatically.
-  </p>
-</section>
+<h1>📖 성경</h1>
 
-<section class="bible-reader" style="margin-top: 26px;">
-  <aside class="sidebar">
-    <h3>Bible Version</h3>
-
-    <button>English - ESV</button>
-    <button>Korean - 우리말성경</button>
-    <button>Korean - 개역개정</button>
-
-    <hr>
-
-    <h3>Reading Plan</h3>
-    <button>Chronological 46 Weeks</button>
-    <button>90 Days Chronological</button>
-
-    <button data-bible-complete class="btn-primary" style="margin-top: 18px;">
-      Mark today as complete
-    </button>
-  </aside>
-
-  <article class="verse-box">
-    <h2>John 1</h2>
-
-    <div class="verse">
-      <span class="verse-number">1</span>
-      In the beginning was the Word, and the Word was with God, and the Word was God.
+<div class="bible-controls">
+  <%= form_with url: bible_path, method: :get, local: true do %>
+    <div class="field">
+      <%= label_tag :version_id, "성경 버전" %>
+      <%= select_tag :version_id, options_from_collection_for_select(@versions, :id, :name, @version&.id), onchange: "this.form.submit()" %>
     </div>
 
-    <div class="verse">
-      <span class="verse-number">2</span>
-      He was in the beginning with God.
+    <% if @books %>
+      <div class="field">
+        <%= label_tag :book, "책" %>
+        <%= select_tag :book, options_for_select(@book_options, @selected_book), onchange: "this.form.submit()" %>
+      </div>
+
+      <div class="field">
+        <%= label_tag :chapter, "장" %>
+        <%= select_tag :chapter, options_for_select(@chapters || (1..150).to_a, @selected_chapter), onchange: "this.form.submit()" %>
+      </div>
+    <% end %>
+  <% end %>
+</div>
+
+<% if @verses.any? %>
+  <div class="bible-content">
+    <h2><%= BibleVerse::BOOK_NAMES.fetch(@selected_book, "책 #{@selected_book}") %> <%= @selected_chapter %>장</h2>
+    <div class="verses">
+      <% @verses.each do |verse| %>
+        <div class="verse" id="verse-<%= verse.verse %>">
+          <sup><%= verse.verse %></sup> <%= verse.text %>
+        </div>
+      <% end %>
     </div>
 
-    <div class="verse">
-      <span class="verse-number">3</span>
-      All things were made through him, and without him was not any thing made that was made.
+    <div class="bible-actions">
+      <%= form_with url: record_bible_reading_path, method: :post, local: true do %>
+        <%= hidden_field_tag :version_id, @version.id %>
+        <%= hidden_field_tag :book, @selected_book %>
+        <%= hidden_field_tag :chapter, @selected_chapter %>
+        <%= hidden_field_tag :verse, @verses.last&.verse || 1 %>
+        <%= submit_tag "이 장을 읽었습니다 (기록)", class: "btn btn-primary" %>
+      <% end %>
     </div>
-  </article>
-</section>
+  </div>
+<% elsif @version %>
+  <div class="empty-state">
+    <p>이 버전의 성경 본문이 아직 등록되지 않았습니다.</p>
+    <p>관리자에게 성경 데이터 import를 요청해주세요.</p>
+  </div>
+<% end %>
+
+<%= link_to "📊 성경 읽기 통계", bible_statistics_path, class: "btn btn-secondary" %>

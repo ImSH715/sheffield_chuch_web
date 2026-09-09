@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_06_06_190857) do
+ActiveRecord::Schema[8.0].define(version: 2026_06_07_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -44,7 +44,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_06_190857) do
     t.string "title"
     t.text "body"
     t.string "audience"
-    t.bigint "group_id", null: false
+    t.bigint "group_id"
     t.bigint "user_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -99,7 +99,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_06_190857) do
   create_table "task_assignments", force: :cascade do |t|
     t.bigint "task_id", null: false
     t.bigint "user_id", null: false
-    t.bigint "group_id", null: false
+    t.bigint "group_id"
     t.datetime "completed_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -113,7 +113,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_06_190857) do
     t.text "description"
     t.string "task_type"
     t.string "scope"
-    t.bigint "group_id", null: false
+    t.bigint "group_id"
     t.bigint "created_by_id", null: false
     t.date "start_date"
     t.date "end_date"
@@ -134,6 +134,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_06_190857) do
     t.string "role", default: "user", null: false
     t.bigint "group_id"
     t.boolean "approved", default: false, null: false
+    t.string "last_name"
+    t.string "first_name"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["group_id"], name: "index_users_on_group_id"
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true

@@ -1,0 +1,38 @@
+<h1>관리자 공지 작성</h1>
+
+<%= form_with model: [:admin, @notice], local: true do |f| %>
+  <% if @notice.errors.any? %>
+    <div class="error-explanation">
+      <ul>
+        <% @notice.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :title, "제목" %>
+    <%= f.text_field :title, required: true %>
+  </div>
+
+  <div class="field">
+    <%= f.label :body, "내용" %>
+    <%= f.text_area :body, rows: 10, required: true %>
+  </div>
+
+  <div class="field">
+    <%= f.label :audience, "대상" %>
+    <%= f.select :audience, Notice.audiences.keys.map { |k| [t("activerecord.attributes.notice.audience.#{k}"), k] } %>
+  </div>
+
+  <div class="field">
+    <%= f.label :group_id, "조 (조별/조장 전용 선택 시)" %>
+    <%= f.collection_select :group_id, Group.all, :id, :name, include_blank: "교회 전체" %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "등록", class: "btn btn-primary" %>
+    <%= link_to "취소", admin_notices_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>

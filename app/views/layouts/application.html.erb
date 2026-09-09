@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Sheffield Church Hub</title>
+    <title><%= t('app.name') %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
 
     <%= csrf_meta_tags %>
@@ -17,23 +17,23 @@
         <div class="brand">
           <div class="brand-icon">✝</div>
           <div>
-            <strong>Sheffield Church Hub</strong>
-            <span>Bible · Prayer · Groups</span>
+            <strong><%= t('app.name') %></strong>
+            <span>성경 · 기도 · 조</span>
           </div>
         </div>
 
         <div class="nav-links">
-          <%= link_to "Home", dashboard_path %>
-          <%= link_to "Bible", bible_path %>
-          <%= link_to "Groups", groups_path %>
-          <%= link_to "Tasks", tasks_path %>
-          <%= link_to "Profile", profile_path %>
+          <%= link_to t('app.dashboard'), dashboard_path %>
+          <%= link_to t('app.bible'), bible_path %>
+          <%= link_to t('app.groups'), groups_path %>
+          <%= link_to t('app.tasks'), tasks_path %>
+          <%= link_to t('app.profile'), profile_path %>
 
           <% if current_user.admin? %>
-            <%= link_to "Admin", "#", class: "admin-link" %>
+            <%= link_to t('app.admin'), admin_root_path, class: "admin-link" %>
           <% end %>
 
-          <%= button_to "Logout", destroy_user_session_path, method: :delete, class: "logout-btn" %>
+          <%= button_to t('app.sign_out'), destroy_user_session_path, method: :delete, class: "logout-btn" %>
         </div>
       </nav>
     <% end %>

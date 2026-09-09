@@ -1,0 +1,29 @@
+<h1>조 관리</h1>
+
+<%= link_to "새 조 생성", new_admin_group_path, class: "btn btn-primary" %>
+
+<table class="admin-table">
+  <thead>
+    <tr>
+      <th>조 이름</th>
+      <th>설명</th>
+      <th>조원 수</th>
+      <th>조장</th>
+      <th>관리</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @groups.each do |group| %>
+      <tr>
+        <td><%= group.name %></td>
+        <td><%= group.description %></td>
+        <td><%= group.users.count %></td>
+        <td><%= group.manager&.email || "미지정" %></td>
+        <td>
+          <%= link_to "수정", edit_admin_group_path(group), class: "btn btn-small" %>
+          <%= button_to "삭제", admin_group_path(group), method: :delete, data: { confirm: "삭제하시겠습니까?" }, class: "btn btn-danger" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

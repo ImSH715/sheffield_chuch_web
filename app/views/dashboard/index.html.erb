@@ -1,68 +1,64 @@
-<section class="hero">
-  <div class="hero-card">
-    <div class="eyebrow">Welcome back</div>
-    <h1>Read, pray, and grow together.</h1>
-    <p>
-      Your church dashboard brings Bible reading, group prayer requests,
-      assigned tasks, and announcements into one shared space.
-    </p>
+<div class="dashboard">
+  <h1>환영합니다, <%= current_user.email %> 님</h1>
+  <p class="role-badge"><%= t("activerecord.attributes.user.role.#{current_user.role}") %></p>
 
-    <div class="cta-row">
-      <%= link_to "Open Bible", bible_path, class: "btn-primary" %>
-      <%= link_to "View Group", groups_path, class: "btn-secondary" %>
+  <% if current_user.group %>
+    <div class="my-group-card">
+      <h2>내 조: <%= current_user.group.name %></h2>
+      <%= link_to "조 페이지로 이동", group_path(current_user.group), class: "btn btn-primary" %>
     </div>
-  </div>
+  <% end %>
 
-  <div class="card">
-    <h3>Today’s Reading</h3>
-    <p class="stat-number">John 1</p>
-    <p>Continue your current Bible reading plan.</p>
+  <div class="dashboard-grid">
+    <div class="card notices-card">
+      <h2>📢 교회 공지사항</h2>
+      <% if @latest_notice %>
+        <div class="latest-notice">
+          <h3><%= link_to @latest_notice.title, notice_path(@latest_notice) %></h3>
+          <p><%= truncate(@latest_notice.body, length: 200) %></p>
+          <small><%= l(@latest_notice.created_at, format: :short) %></small>
+        </div>
+      <% else %>
+        <p>공지사항이 없습니다.</p>
+      <% end %>
 
-    <div class="progress-bar">
-      <div class="progress-fill" data-progress="42"></div>
+      <% if @previous_notices.any? %>
+        <h4>이전 공지</h4>
+        <ul class="notice-list">
+          <% @previous_notices.each do |notice| %>
+            <li><%= link_to notice.title, notice_path(notice) %> <small><%= l(notice.created_at, format: :short) %></small></li>
+          <% end %>
+        </ul>
+      <% end %>
+      <%= link_to "전체 공지 보기", notices_path, class: "btn btn-small" %>
     </div>
 
-    <div class="cta-row">
-      <%= link_to "Continue", bible_path, class: "btn-primary" %>
+    <div class="card bible-card">
+      <h2>📖 성경</h2>
+      <p>오늘의 말씀을 읽어보세요.</p>
+      <%= link_to "성경 읽기", bible_path, class: "btn btn-primary btn-large" %>
     </div>
-  </div>
-</section>
 
-<section class="grid">
-  <div class="card span-8 notice-feature">
-    <div class="eyebrow">Latest Notice</div>
-    <h2>Sunday Service and Bible Reading Challenge</h2>
-    <p>
-      This is the main highlighted announcement. Later this will come from the
-      Notice model and only the latest admin notice will be expanded here.
-    </p>
-    <%= link_to "Read more", notices_path, class: "btn-secondary" %>
-  </div>
+    <% if current_user.group && @group_notices.any? %>
+      <div class="card group-notices-card">
+        <h2>📋 조 공지사항</h2>
+        <ul>
+          <% @group_notices.each do |notice| %>
+            <li><%= link_to notice.title, notice_path(notice) %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
 
-  <div class="card span-4">
-    <h3>My Task Progress</h3>
-    <p class="stat-number">68%</p>
-    <p>Completed tasks this month.</p>
-    <div class="progress-bar">
-      <div class="progress-fill" data-progress="68"></div>
-    </div>
+    <% if @manager_notices.any? %>
+      <div class="card manager-notices-card">
+        <h2>🔔 조장 공지</h2>
+        <ul>
+          <% @manager_notices.each do |notice| %>
+            <li><%= link_to notice.title, notice_path(notice) %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
   </div>
-
-  <div class="card span-4">
-    <h3>Group</h3>
-    <p>Your current group dashboard and prayer board.</p>
-    <%= link_to "Open Group", groups_path, class: "btn-secondary" %>
-  </div>
-
-  <div class="card span-4">
-    <h3>Prayer Requests</h3>
-    <p>Share your prayer topic with your group.</p>
-    <%= link_to "Write Prayer", prayer_requests_path, class: "btn-secondary" %>
-  </div>
-
-  <div class="card span-4">
-    <h3>Bible Statistics</h3>
-    <p>Track daily, weekly, and monthly Bible reading activity.</p>
-    <%= link_to "View Profile", profile_path, class: "btn-secondary" %>
-  </div>
-</section>
+</div>

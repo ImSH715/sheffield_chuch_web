@@ -1,0 +1,31 @@
+<h1>관리자 대시보드</h1>
+
+<div class="admin-stats-grid">
+  <div class="stat-card">
+    <h3>총 사용자</h3>
+    <p class="stat-number"><%= @total_users %></p>
+  </div>
+  <div class="stat-card">
+    <h3>승인 대기</h3>
+    <p class="stat-number"><%= @pending_users %></p>
+  </div>
+  <div class="stat-card">
+    <h3>총 조</h3>
+    <p class="stat-number"><%= @total_groups %></p>
+  </div>
+  <div class="stat-card">
+    <h3>총 활동</h3>
+    <p class="stat-number"><%= @total_tasks %></p>
+  </div>
+  <div class="stat-card">
+    <h3>교회 공지</h3>
+    <p class="stat-number"><%= @church_notices %></p>
+  </div>
+</div>
+
+<div class="admin-links">
+  <%= link_to "사용자 관리", admin_users_path, class: "btn btn-primary" %>
+  <%= link_to "조 관리", admin_groups_path, class: "btn btn-primary" %>
+  <%= link_to "활동 관리", admin_tasks_path, class: "btn btn-primary" %>
+  <%= link_to "공지 관리", admin_notices_path, class: "btn btn-primary" %>
+</div>

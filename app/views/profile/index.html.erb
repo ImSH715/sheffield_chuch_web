@@ -1,36 +1,51 @@
-<section class="hero-card">
-  <div class="eyebrow">My Profile</div>
-  <h1><%= current_user.email %></h1>
-  <p>Your Bible reading statistics and personal progress.</p>
-</section>
+<h1>내 정보</h1>
 
-<section class="grid">
-  <div class="card span-4">
-    <h3>Today</h3>
-    <p class="stat-number">5</p>
-    <p>Chapters read today</p>
+<div class="profile-grid">
+  <div class="card">
+    <h2>기본 정보</h2>
+    <p><strong>이름:</strong> <%= @user.display_name %></p>
+    <p><strong>이메일:</strong> <%= @user.email %></p>
+    <p><strong>역할:</strong> <%= t("activerecord.attributes.user.role.#{@user.role}") %></p>
+    <p><strong>조:</strong> <%= @group&.name || "미배정" %></p>
+    <p><strong>승인 상태:</strong> <%= @user.approved? ? "승인됨" : "대기 중" %></p>
   </div>
 
-  <div class="card span-4">
-    <h3>This Week</h3>
-    <p class="stat-number">24</p>
-    <p>Chapters read this week</p>
+  <div class="card">
+    <h2>📊 성경 읽기 통계</h2>
+    <p>오늘: <%= @today_count %>절</p>
+    <p>이번 주: <%= @week_count %>절</p>
+    <p>이번 달: <%= @month_count %>절</p>
+    <p>하루 평균: <%= number_with_precision(@daily_avg, precision: 1) %></p>
+    <p>주간 평균: <%= number_with_precision(@weekly_avg, precision: 1) %></p>
+    <p>월간 평균: <%= number_with_precision(@monthly_avg, precision: 1) %></p>
+
+    <% if @eta %>
+      <hr>
+      <p>완독 예상: <%= @eta.round %>일 후</p>
+      <p>1년 완독 목표 시 하루 필요: <%= number_with_precision(@daily_required, precision: 1) %>절</p>
+    <% end %>
+
+    <%= link_to "성경 읽기 통계 자세히", bible_statistics_path, class: "btn btn-small" %>
   </div>
 
-  <div class="card span-4">
-    <h3>This Month</h3>
-    <p class="stat-number">91</p>
-    <p>Chapters read this month</p>
+  <div class="card">
+    <h2>✅ 활동 완수 현황</h2>
+    <% if @task_assignments.any? %>
+      <ul>
+        <% @task_assignments.each do |assignment| %>
+          <li>
+            <%= assignment.task.title %>
+            <% if assignment.completed_at %>
+              <span class="badge badge-success">완료 (<%= l(assignment.completed_at, format: :short) %>)</span>
+            <% else %>
+              <span class="badge badge-pending">미완료</span>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p>배정된 활동이 없습니다.</p>
+    <% end %>
+    <%= link_to "활동 목록", tasks_path, class: "btn btn-small" %>
   </div>
-
-  <div class="card span-12">
-    <h2>Bible Completion ETA</h2>
-    <p>
-      Based on your current reading speed, estimated completion time will be shown here.
-    </p>
-
-    <div class="progress-bar">
-      <div class="progress-fill" data-progress="28"></div>
-    </div>
-  </div>
-</section>
+</div>

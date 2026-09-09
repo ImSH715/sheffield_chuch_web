@@ -1,0 +1,60 @@
+<h1><%= @group.name %></h1>
+<p><%= @group.description %></p>
+
+<div class="group-detail-grid">
+  <div class="card">
+    <h2>👥 조원</h2>
+    <ul class="member-list">
+      <% @members.each do |member| %>
+        <li>
+          <%= member.display_name %>
+          <span class="role-badge"><%= t("activerecord.attributes.user.role.#{member.role}") %></span>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>📋 조 공지사항</h2>
+    <% if @group_notices.any? %>
+      <ul>
+        <% @group_notices.each do |notice| %>
+          <li><%= link_to notice.title, notice_path(notice) %></li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p>조 공지사항이 없습니다.</p>
+    <% end %>
+  </div>
+
+  <% if @manager_notices && @manager_notices.any? %>
+    <div class="card manager-card">
+      <h2>🔔 조장 전용 공지</h2>
+      <ul>
+        <% @manager_notices.each do |notice| %>
+          <li><%= link_to notice.title, notice_path(notice) %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="card">
+    <h2>🙏 기도제목</h2>
+    <% if @prayer_requests.any? %>
+      <ul>
+        <% @prayer_requests.each do |prayer| %>
+          <li>
+            <strong><%= prayer.title %></strong>
+            <small>by <%= prayer.written_for.display_name %></small>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p>기도제목이 없습니다.</p>
+    <% end %>
+    <%= link_to "기도제목 작성", new_group_prayer_request_path(@group), class: "btn btn-primary" %>
+    <%= link_to "전체 기도제목 보기", group_prayer_requests_path(@group), class: "btn btn-small" %>
+  </div>
+</div>
+
+<%= link_to "뒤로", groups_path, class: "btn btn-secondary" %>

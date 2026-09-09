@@ -1,0 +1,31 @@
+<h1>활동 관리</h1>
+
+<%= link_to "새 활동 생성", new_admin_task_path, class: "btn btn-primary" %>
+
+<table class="admin-table">
+  <thead>
+    <tr>
+      <th>제목</th>
+      <th>범위</th>
+      <th>조</th>
+      <th>기간</th>
+      <th>참여율</th>
+      <th>관리</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @tasks.each do |task| %>
+      <tr>
+        <td><%= task.title %></td>
+        <td><%= t("activerecord.attributes.task.scope.#{task.scope}") %></td>
+        <td><%= task.group&.name || "교회 전체" %></td>
+        <td><%= task.start_date %> ~ <%= task.end_date %></td>
+        <td><%= task.participation_rate %>%</td>
+        <td>
+          <%= link_to "수정", edit_admin_task_path(task), class: "btn btn-small" %>
+          <%= button_to "삭제", admin_task_path(task), method: :delete, data: { confirm: "삭제하시겠습니까?" }, class: "btn btn-danger" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

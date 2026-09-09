@@ -1,0 +1,24 @@
+<h1>공지사항</h1>
+
+<% if current_user.manager? || current_user.admin? %>
+  <%= link_to "새 공지사항 작성", new_notice_path, class: "btn btn-primary" %>
+<% end %>
+
+<div class="notices-list">
+  <% @notices.each do |notice| %>
+    <div class="notice-card">
+      <h3><%= link_to notice.title, notice_path(notice) %></h3>
+      <p><%= truncate(notice.body, length: 150) %></p>
+      <div class="notice-meta">
+        <span class="audience-badge audience-<%= notice.audience %>">
+          <%= t("activerecord.attributes.notice.audience.#{notice.audience}") %>
+        </span>
+        <% if notice.group %>
+          <span><%= notice.group.name %></span>
+        <% end %>
+        <span><%= notice.user.email %></span>
+        <span><%= l(notice.created_at, format: :short) %></span>
+      </div>
+    </div>
+  <% end %>
+</div>

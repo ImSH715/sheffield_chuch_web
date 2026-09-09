@@ -1,29 +1,54 @@
-<h2>Sign up</h2>
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="auth-logo">✝</div>
+      <div>
+        <h1>셰필드 교회</h1>
+        <p>성경 · 기도 · 공동체</p>
+      </div>
+    </div>
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
+    <div class="auth-intro">
+      <h2>회원가입</h2>
+      <p>교회 공동체에 함께하세요</p>
+    </div>
 
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
-  </div>
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "auth-form" }) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
 
-  <div class="field">
-    <p><%= f.label :password %></p>
-    <% if @minimum_password_length %>
-      <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
+      <div class="form-group">
+        <%= f.label :last_name, "성" %>
+        <%= f.text_field :last_name, autocomplete: "family-name", class: "auth-input", required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :first_name, "이름" %>
+        <%= f.text_field :first_name, autocomplete: "given-name", class: "auth-input", required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :email, "이메일" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "auth-input" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :password, "비밀번호" %>
+        <% if @minimum_password_length %>
+          <small>(<%= @minimum_password_length %>자 이상)</small>
+        <% end %>
+        <%= f.password_field :password, autocomplete: "new-password", class: "auth-input" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :password_confirmation, "비밀번호 확인" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "auth-input" %>
+      </div>
+
+      <%= f.submit "회원가입", class: "auth-submit" %>
     <% end %>
-    <p><%= f.password_field :password, autocomplete: "new-password" %></p>
-  </div>
 
-  <div class="field">
-    <p><%= f.label :password_confirmation %></p>
-    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
+    <div class="auth-links">
+      <%= link_to "로그인", new_session_path(resource_name) %>
+    </div>
   </div>
-
-  <div class="actions">
-    <%= f.submit "Sign up" %>
-  </div>
-<% end %>
-
-<%= render "devise/shared/links" %>
+</div>

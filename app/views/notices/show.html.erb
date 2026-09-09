@@ -1,0 +1,25 @@
+<h1><%= @notice.title %></h1>
+
+<div class="notice-meta">
+  <span class="audience-badge audience-<%= @notice.audience %>">
+    <%= t("activerecord.attributes.notice.audience.#{@notice.audience}") %>
+  </span>
+  <% if @notice.group %>
+    <span><%= @notice.group.name %></span>
+  <% end %>
+  <span>작성자: <%= @notice.user.email %></span>
+  <span><%= l(@notice.created_at, format: :long) %></span>
+</div>
+
+<div class="notice-body">
+  <%= simple_format(@notice.body) %>
+</div>
+
+<% if current_user.admin? || current_user == @notice.user %>
+  <div class="actions">
+    <%= link_to "수정", edit_notice_path(@notice), class: "btn btn-secondary" %>
+    <%= button_to "삭제", notice_path(@notice), method: :delete, class: "btn btn-danger", data: { confirm: "삭제하시겠습니까?" } %>
+  </div>
+<% end %>
+
+<%= link_to "목록으로", notices_path, class: "btn btn-small" %>

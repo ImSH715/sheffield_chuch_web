@@ -1,0 +1,20 @@
+<h1><%= @group.name %> 기도제목</h1>
+
+<%= link_to "새 기도제목 작성", new_group_prayer_request_path(@group), class: "btn btn-primary" %>
+
+<div class="prayer-list">
+  <% @prayer_requests.each do |prayer| %>
+    <div class="prayer-card">
+      <h3><%= prayer.title %></h3>
+      <p><%= prayer.body %></p>
+      <div class="prayer-meta">
+        <span>작성자: <%= prayer.user.display_name %></span>
+        <span>대상: <%= prayer.written_for.display_name %></span>
+        <span><%= l(prayer.created_at, format: :short) %></span>
+      </div>
+      <% if current_user.admin? || current_user == prayer.user %>
+        <%= button_to "삭제", group_prayer_request_path(@group, prayer), method: :delete, class: "btn btn-danger", data: { confirm: "삭제하시겠습니까?" } %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

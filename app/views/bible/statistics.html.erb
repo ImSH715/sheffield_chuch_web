@@ -1,0 +1,45 @@
+<h1>📊 성경 읽기 통계</h1>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <h3>오늘 읽은 절</h3>
+    <p class="stat-number"><%= @today_count %></p>
+  </div>
+  <div class="stat-card">
+    <h3>이번 주 읽은 절</h3>
+    <p class="stat-number"><%= @week_count %></p>
+  </div>
+  <div class="stat-card">
+    <h3>이번 달 읽은 절</h3>
+    <p class="stat-number"><%= @month_count %></p>
+  </div>
+  <div class="stat-card">
+    <h3>하루 평균</h3>
+    <p class="stat-number"><%= number_with_precision(@daily_avg, precision: 1) %></p>
+  </div>
+  <div class="stat-card">
+    <h3>주간 평균</h3>
+    <p class="stat-number"><%= number_with_precision(@weekly_avg, precision: 1) %></p>
+  </div>
+  <div class="stat-card">
+    <h3>월간 평균</h3>
+    <p class="stat-number"><%= number_with_precision(@monthly_avg, precision: 1) %></p>
+  </div>
+</div>
+
+<% if @eta %>
+  <div class="completion-card">
+    <h3>완독 예상</h3>
+    <p>현재 속도로 완독 예상일: <strong><%= l(@eta.to_date, format: :long) %></strong></p>
+    <p>1년 완독을 위해서는 하루 <strong><%= number_with_precision(@daily_required, precision: 1) %></strong>절씩 읽어야 합니다.</p>
+    <p>현재 하루 평균 읽기량 대비: 
+      <% if @daily_avg >= @daily_required %>
+        <span class="on-track">✅ 목표 속도 달성 중!</span>
+      <% else %>
+        <span class="behind">⚠️ 조금 더 분발하세요!</span>
+      <% end %>
+    </p>
+  </div>
+<% end %>
+
+<%= link_to "성경으로 돌아가기", bible_path, class: "btn btn-secondary" %>

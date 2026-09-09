@@ -605,6 +605,360 @@ body {
   }
 }
 
+/* Dashboard & general cards */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 22px;
+  margin-top: 22px;
+}
+
+.notices-card .latest-notice {
+  background: #f6fbfe;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.notice-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.notice-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid #eef4f7;
+}
+
+.bible-card .btn-large {
+  padding: 16px 28px;
+  font-size: 1.1rem;
+}
+
+/* Admin */
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-table th {
+  background: #f6fbfe;
+  font-weight: 800;
+}
+
+.admin-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+/* Badges */
+.role-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--accent);
+  color: var(--primary-dark);
+}
+
+.audience-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #e8f6fc;
+  color: var(--primary-dark);
+}
+
+.badge-success {
+  background: #e2f6ed;
+  color: #146b45;
+}
+
+.badge-pending {
+  background: #fef5e2;
+  color: #8f6b1f;
+}
+
+.badge-danger {
+  background: #fdecec;
+  color: #9f2d2d;
+}
+
+/* Tasks */
+.tasks-list {
+  display: grid;
+  gap: 18px;
+}
+
+.task-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.task-meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+/* Prayers */
+.prayer-list {
+  display: grid;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.prayer-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.prayer-meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 10px;
+}
+
+/* Bible */
+.bible-controls {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.bible-controls .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bible-content h2 {
+  margin-top: 0;
+}
+
+.verses {
+  line-height: 1.9;
+  font-size: 1.08rem;
+}
+
+.verse {
+  padding: 10px 0;
+  border-bottom: 1px solid #eef4f7;
+}
+
+.verse sup {
+  color: var(--primary);
+  font-weight: 800;
+  margin-right: 8px;
+}
+
+.bible-actions {
+  margin-top: 22px;
+}
+
+/* Stats */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.stat-card h3 {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.completion-card {
+  background: linear-gradient(135deg, #ffffff, #e8f6fc);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+}
+
+.on-track {
+  color: var(--success);
+  font-weight: 700;
+}
+
+.behind {
+  color: var(--warning);
+  font-weight: 700;
+}
+
+/* Groups */
+.groups-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.group-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.member-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.member-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #eef4f7;
+}
+
+/* Notices */
+.notices-list {
+  display: grid;
+  gap: 18px;
+}
+
+.notice-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.notice-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Forms */
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.92);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  color: var(--text);
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(40, 120, 168, 0.13);
+}
+
+.error-explanation {
+  background: #fdecec;
+  color: #9f2d2d;
+  padding: 14px 18px;
+  border-radius: 16px;
+  margin-bottom: 18px;
+}
+
+.error-explanation ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.btn-small {
+  padding: 8px 14px;
+  font-size: 0.85rem;
+}
+
+.btn-danger {
+  background: #fdecec;
+  color: #9f2d2d;
+  border: 1px solid #f5c2c2;
+  padding: 9px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
 @media (max-width: 600px) {
   .auth-page {
     padding: 18px;
@@ -617,5 +971,15 @@ body {
 
   .auth-intro h2 {
     font-size: 1.65rem;
+  }
+
+  .dashboard-grid,
+  .admin-stats-grid,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bible-controls {
+    flex-direction: column;
   }
 }

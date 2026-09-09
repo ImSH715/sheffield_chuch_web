@@ -4,6 +4,16 @@
   <%= render "devise/shared/error_messages", resource: resource %>
 
   <div class="field">
+    <p><%= f.label :last_name, "성" %></p>
+    <p><%= f.text_field :last_name, autocomplete: "family-name" %></p>
+  </div>
+
+  <div class="field">
+    <p><%= f.label :first_name, "이름" %></p>
+    <p><%= f.text_field :first_name, autocomplete: "given-name" %></p>
+  </div>
+
+  <div class="field">
     <p><%= f.label :email %></p>
     <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
   </div>
