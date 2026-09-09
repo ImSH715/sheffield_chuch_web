@@ -1,13 +1,16 @@
 class BibleController < ApplicationController
   def index
-    @versions = BibleVersion.all
-    @default_version = current_user.reading_progresses.joins(:bible_version)
-                                      .group("bible_versions.id")
-                                      .order(Arel.sql("COUNT(*) DESC"))
-                                      .select("bible_versions.*")
-                                      .first || BibleVersion.first
+    @versions = BibleVersion.joins(:bible_verses).distinct.order(:name)
+    preferred_version = current_user.reading_progresses.joins(:bible_version)
+                                               .group("bible_versions.id")
+                                               .order(Arel.sql("COUNT(*) DESC"))
+                                               .select("bible_versions.*")
+                                               .first
+    @default_version = preferred_version if preferred_version&.bible_verses&.exists?
+    @default_version ||= @versions.first
 
     @version = BibleVersion.find_by(id: params[:version_id]) || @default_version
+    @version = @default_version unless @version&.bible_verses&.exists?
 
     if @version
       @books = BibleVerse.where(bible_version: @version)
